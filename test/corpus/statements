@@ -958,3 +958,29 @@ eval;
           (varname)))))
   (expression_statement
     (eval_expression)))
+
+================================================================================
+given/when/default
+================================================================================
+given ($x) {
+  when (1) { a() }
+  default { b() }
+}
+--------------------------------------------------------------------------------
+
+(source_file
+  (given_statement
+    topic: (scalar
+      (varname))
+    block: (block
+      (when_statement
+        condition: (number)
+        block: (block
+          (expression_statement
+            (function_call_expression
+              function: (function)))))
+      (default_statement
+        block: (block
+          (expression_statement
+            (function_call_expression
+              function: (function))))))))

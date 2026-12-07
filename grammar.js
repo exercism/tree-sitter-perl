@@ -347,7 +347,9 @@ module.exports = grammar({
       $.phaser_statement,
       $.format_statement,
       $.conditional_statement,
-      /* TODO: given/when/default */
+      $.given_statement,
+      $.when_statement,
+      $.default_statement,
       $.loop_statement,
       $.cstyle_for_statement,
       $.for_statement,
@@ -489,6 +491,15 @@ module.exports = grammar({
         field('block', alias($._body_block, $.block)),
         optional($._else)
       ),
+    // `given`, `when` and `default` from the 'switch' feature
+    given_statement: $ =>
+      seq('given', '(', field('topic', $._expr), endThen($, ')'),
+        field('block', alias($._body_block, $.block))),
+    when_statement: $ =>
+      seq('when', '(', field('condition', $._expr), endThen($, ')'),
+        field('block', alias($._body_block, $.block))),
+    default_statement: $ =>
+      seq('default', field('block', alias($._body_block, $.block))),
     _loop_body: $ => seq(field('block', alias($._body_block, $.block)), optseq('continue', field('continue', alias($._body_block, $.block)))),
     // perly.y gives `while` a texpr, which may be empty (`while () {}` loops
     // forever), and `until` an iexpr, which may not
