@@ -15,6 +15,9 @@ src/*
 !src/tsp_intuit_more.h
 !src/tsp_intuit_keywords.h
 !src/grammar.json
+!src/node-types.json
+!src/parser.c
+!src/tree_sitter/
 tree-sitter-perl.wasm
 log.html
 !src/tsp_intuit_readline.h
